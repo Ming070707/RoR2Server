@@ -1,0 +1,32 @@
+[Unit]
+Description=RoR2 optional UDP recovery endpoint
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/ror2-relays.env
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -I -B -u /opt/ror2-xian-repair/relay.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryMax=64M
+CPUQuota=70%
+TasksMax=4
+LimitNOFILE=80
+
+[Install]
+WantedBy=multi-user.target

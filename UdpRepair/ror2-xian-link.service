@@ -1,0 +1,33 @@
+[Unit]
+Description=Risk of Rain 2 UDP return recovery (fixed local game only)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/ror2-relays.env
+DynamicUser=yes
+WorkingDirectory=/opt/ror2-xian-link
+LoadCredential=link.key:/opt/ror2-xian-link/link.key
+ExecStart=/usr/bin/python3 -I -B -u /opt/ror2-xian-link/relay.py
+Restart=on-failure
+RestartSec=5s
+ProtectSystem=strict
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=yes
+UMask=0077
+MemoryMax=80M
+TasksMax=4
+CPUQuota=70%
+
+[Install]
+WantedBy=multi-user.target

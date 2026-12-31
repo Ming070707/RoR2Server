@@ -1,0 +1,34 @@
+[Unit]
+Description=RoR2 optional TCP datagram link
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/ror2-relays.env
+DynamicUser=yes
+WorkingDirectory=/opt/ror2-xian-tcp
+LoadCredential=tls.key:/opt/ror2-xian-tcp/tls.key
+LoadCredential=tcp.key:/opt/ror2-xian-tcp/tcp.key
+ExecStart=/usr/bin/python3 -I -u -B /opt/ror2-xian-tcp/bridge.py
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+MemoryMax=96M
+TasksMax=8
+CPUQuota=70%
+
+[Install]
+WantedBy=multi-user.target
